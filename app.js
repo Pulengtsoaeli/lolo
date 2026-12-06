@@ -1,161 +1,48 @@
 (() => {
   'use strict';
-
-  const STORAGE_KEY = 'gather-grain-demo-v1';
+  const STORAGE_KEY = 'lj-catering-demo-v2';
   const ROLES = { customer: 'Customer', manager: 'Manager', admin: 'Admin' };
-  const statusLabels = { pending: 'Awaiting review', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Declined' };
-  const demoBookings = [
-    { id: 'demo-1', name: 'Jamie Rivera', email: 'jamie@example.com', service: 'Wedding & celebration', date: dateOffset(18), guests: '80', notes: 'Vegetarian options, please.', status: 'pending', rating: null },
-    { id: 'demo-2', name: 'Taylor Chen', email: 'taylor@example.com', service: 'Work & gathering', date: dateOffset(7), guests: '24', notes: 'Team lunch.', status: 'confirmed', rating: null },
-    { id: 'demo-3', name: 'Morgan Lee', email: 'morgan@example.com', service: 'Private dining', date: dateOffset(-12), guests: '8', notes: 'Anniversary dinner.', status: 'completed', rating: { stars: 5, comment: 'Wonderful food and kind service!' } }
+  const LABELS = { pending: 'Pending', accepted: 'Accepted', declined: 'Declined', completed: 'Completed' };
+  const MESSAGES = {
+    en: { navHome:'Home',navServices:'Our services',navBook:'Book an event',heroEyebrow:'YOUR MOMENT, BEAUTIFULLY SERVED',heroTitle:'Good food.<br>Lovely <em>memories.</em>',heroText:'We cook, decorate, and help plan your event—so you can spend less time worrying and more time celebrating.',planEvent:'Plan your event',exploreServices:'Explore our services',heroNote:'Made fresh, decorated with love<br><strong>Your celebration, our happy place.</strong>',imageCaption:'GOOD FOOD, SHARED',servicesEyebrow:'LET US TAKE CARE OF THE DETAILS',servicesTitle:'We cook, we decorate,<br><em>we help you plan.</em>',servicesIntro:'From tasty food to thoughtful decorations and planning help, LJ Catering brings the pieces together for a celebration that feels like you.',cookTag:'COOK',cookTitle:'Fresh food<br>&amp; catering',cookText:'Delicious menus for weddings, family parties, and work gatherings.',decorTag:'DECORATE',decorTitle:'Lovely event<br>decor',decorText:'We style your space with details that make the day feel special.',planTag:'PLAN',planTitle:'Planning<br>made easier',planText:'Friendly help with the schedule, setup, and all those little details.',bookThis:'Book this service',bookingEyebrow:"LET'S MAKE A PLAN",bookingTitle:'Tell us what<br>you\'re <em>dreaming.</em>',bookingIntro:'Share a few event details. Your request will go to our manager for review, and you can follow its progress here.',kitchenNote:'A note from our team',kitchenText:"We cook, decorate, and help you plan—let's make it lovely.",formHeading:'01 — YOUR EVENT DETAILS',required:'* Required',yourName:'Your name',emailAddress:'Email address',serviceType:'What do you need?',chooseService:'Choose services',eventDate:'Event date',guestCount:'Number of guests',eventLocation:'Event location',eventIdeas:'Menu, decoration & planning ideas',pendingNotice:'Your request starts as <strong>Pending</strong>. Our manager will review it.',sendRequest:'Send booking request',quote:'Lovely food. Lovely details.<br>Lovely memories.',footerLine:'We make your moments lovely.',demoRoles:'SAMPLE ROLE SWITCHER',chooseView:'Choose a view',noLogin:'No accounts or passwords—switch roles to explore the demo.',customer:'Customer',manager:'Manager',admin:'Admin',customerHelp:'Book an event and rate completed service.',managerHelp:'Manage bookings, plans, and customer updates.',adminHelp:'View business activity, bookings, and feedback.',yourBookings:'Your bookings',updates:'See the latest updates from our team.',managerBookings:'Booking management',managerDescription:'Review requests, plan the event, and send customer updates.',adminOverview:'Business overview',adminDescription:'Bookings, event plans, and customer feedback.',emptyTitle:'No bookings yet',emptyMessage:'Customer requests will appear here after the booking form is submitted.',totalBookings:'Total bookings',pendingCount:'Pending',acceptedCount:'Accepted',completedCount:'Completed',averageRating:'Average rating',guest:'guests',eventPlan:'Event plan',foodPlan:'Menu / food',decorPlan:'Decoration',planningPlan:'Planning notes',estimate:'Estimate (optional)',savePlan:'Save event plan',openEmail:'Open email update',accept:'Accept booking',decline:'Decline',markComplete:'Mark event complete',customerPending:'Your request is waiting for our manager to review it.',customerAccepted:'We are happy to work with you! Your booking is accepted. Our team will be in touch soon.',customerDeclined:'We are sorry we cannot accept this request. Please contact us to discuss another date.',customerCompleted:'Your event is marked complete. We hope you had a lovely time!',rateService:'How was your service?',sendRating:'Send rating',yourRating:'Your rating',noFeedback:'No ratings yet. Customer feedback will appear here after completed events.',feedbackTitle:'Customer feedback',planSaved:'Event plan saved',acceptedToast:'Booking accepted',declinedToast:'Booking declined',completedToast:'Event marked complete',ratingToast:'Thank you for your feedback!',emailToast:'Opening your email app with a ready-to-send message.',pickStars:'Choose a star rating first',requestSent:'Booking request sent — it is now pending.',commentPlaceholder:'Leave a short comment (optional)',managerContact:'Customer email',bookedOn:'Requested',location:'Location',needs:'Customer ideas',sentNotice:'Booking submitted! Your request is pending and is visible in the customer and manager views.',mailSubjectAccepted:'Your LJ Catering booking is accepted!',mailSubjectDeclined:'An update about your LJ Catering booking',mailSubjectCompleted:'Thank you for celebrating with LJ Catering',emailGreeting:'Hello',emailAccepted:'We are happy to work with you! Your booking has been accepted. We look forward to cooking, decorating, and helping you plan your event. We will be in touch soon to confirm the lovely details.',emailDeclined:'Thank you for considering LJ Catering. Unfortunately, we are unable to accept this booking request. Please reply to discuss another date or option.',emailCompleted:'Thank you for choosing LJ Catering. It was a pleasure to be part of your event. We hope you had a lovely time, and we would be grateful if you shared a rating on our website.',emailSignoff:'Warm wishes, LJ Catering',sampleNote:'Sample data',clearDemo:'Clear sample bookings',exportCsv:'Download bookings CSV',csvDownloaded:'Bookings CSV downloaded.' },
+    st: { navHome:'Leha',navServices:'Litšebeletso',navBook:'Behela mokete',heroEyebrow:'LETSATSI LA HAO, LE LOKISITSOE KA LERATO',heroTitle:'Lijo tse monate.<br>Mehopolo <em>e metle.</em>',heroText:'Rea pheha, rea khabisa, hape re thusa ho rala mokete oa hau—u be le nako e ngata ea ho keteka.',planEvent:'Rala mokete oa hau',exploreServices:'Sheba litšebeletso',heroNote:'Lijo tse ncha, mokhabiso ka lerato<br><strong>Mokete oa hau ke thabo ea rona.</strong>',imageCaption:'LIJO TSE MONATE, RE AROLELANA',servicesEyebrow:'RE TLA U THUSA KA LINTLHA TSOHLE',servicesTitle:'Rea pheha, rea khabisa,<br><em>re thusa ho rala.</em>',servicesIntro:'LJ Catering e kopanya lijo tse monate, mekhabiso e metle le thuso ea ho rala mokete o u tšoanelang.',cookTag:'PHEHA',cookTitle:'Lijo tse ncha<br>&amp; catering',cookText:'Lijo tsa manyalo, mekete ea lelapa le ea mosebetsi.',decorTag:'KHABISA',decorTitle:'Mokhabiso<br>o motle',decorText:'Re khabisa sebaka sa hau hore letsatsi le khethehe.',planTag:'RALA',planTitle:'Rala mokete<br>habonolo',planText:'Re thusa ka nako, litokisetso le lintlha tse nyenyane.',bookThis:'Behela tšebeletso ena',bookingEyebrow:'HA RE RALENG',bookingTitle:'Re bolelle<br>seo u se <em>lora.</em>',bookingIntro:'Re bolelle ka mokete oa hau. Mookameli o tla hlahloba kopo, 'me u ka bona boemo ba eona mona.',kitchenNote:'Molaetsa o tsoang ho rona',kitchenText:'Rea pheha, rea khabisa, re thusa ho rala—ha re etseng mokete o motle.',formHeading:'01 — LINTLHA TSA MOKETE',required:'* Hoa hlokahala',yourName:'Lebitso la hau',emailAddress:'Aterese ea imeile',serviceType:'U hloka eng?',chooseService:'Khetha litšebeletso',eventDate:'Letsatsi la mokete',guestCount:'Palo ea baeti',eventLocation:'Sebaka sa mokete',eventIdeas:'Lijo, mokhabiso le mehopolo',pendingNotice:'Kopo ea hau e tla qala e le <strong>E emetse</strong>. Mookameli o tla e hlahloba.',sendRequest:'Romela kopo',quote:'Lijo tse monate. Mekhabiso e metle.<br>Mehopolo e monate.',footerLine:'Re etsa hore linako tsa hau li be monate.',demoRoles:'KHOPOLO EA LIKAROLO',chooseView:'Khetha karolo',noLogin:'Ha ho ak'haonte kapa phasewete—khetha karolo ho leka.',customer:'Moreki',manager:'Mookameli',admin:'Motsamaisi',customerHelp:'Behela mokete, ebe u fana ka lintlha ka tšebeletso.',managerHelp:'Laola likopo, meralo le melaetsa ea bareki.',adminHelp:'Sheba tšebetso, likopo le maikutlo a bareki.',yourBookings:'Likopo tsa hau',updates:'Sheba litaba tse ncha ho tsoa ho rona.',managerBookings:'Tsamaiso ea likopo',managerDescription:'Hlahloba likopo, rala mokete, romella bareki molaetsa.',adminOverview:'Kakaretso ea khoebo',adminDescription:'Likopo, meralo ea mekete le maikutlo a bareki.',emptyTitle:'Ha ho likopo',emptyMessage:'Likopo tsa bareki li tla hlaha mona ha li se li rometsoe.',totalBookings:'Likopo tsohle',pendingCount:'Tse emetseng',acceptedCount:'Tse amohetsoeng',completedCount:'Tse phethiloeng',averageRating:'Karolelano ea lintlha',guest:'baeti',eventPlan:'Moralo oa mokete',foodPlan:'Lijo',decorPlan:'Mokhabiso',planningPlan:'Lintlha tsa moralo',estimate:'Theko e hakantsoeng (ha ho hlokahale)',savePlan:'Boloka moralo',openEmail:'Bula imeile',accept:'Amohela kopo',decline:'Hana',markComplete:'Tšoaea mokete o phethiloe',customerPending:'Kopo ea hau e emetse ho hlahlojoa ke mookameli.',customerAccepted:'Re thabela ho sebetsa le uena! Kopo ea hau e amohetsoe. Re tla ikopanya le uena haufinyane.',customerDeclined:'Re masoabi hore ha re khone ho amohela kopo ena. Ka kopo ikopanye le rona ho buisana ka letsatsi le leng.',customerCompleted:'Mokete oa hau o phethiloe. Re tšepa hore u bile le nako e monate!',rateService:'Tšebeletso ea rona e ne e le joang?',sendRating:'Romela lintlha',yourRating:'Lintlha tsa hau',noFeedback:'Ha ho lintlha. Maikutlo a bareki a tla hlaha ka mor'a mokete.',feedbackTitle:'Maikutlo a bareki',planSaved:'Moralo o bolokiloe',acceptedToast:'Kopo e amohetsoe',declinedToast:'Kopo e hannoe',completedToast:'Mokete o tšoailoe o phethiloe',ratingToast:'Rea leboha ka maikutlo!',pickStars:'Khetha naleli pele',requestSent:'Kopo e rometsoe — e emetse ho amoheloa.',commentPlaceholder:'Ngola maikutlo (ha ho hlokahale)',managerContact:'Imeile ea moreki',bookedOn:'E kopiloe',location:'Sebaka',needs:'Mehopolo ea moreki',sentNotice:'Kopo e rometsoe! E emetse ho hlahlojoa, ’me e bonahala ho moreki le mookameli.',mailSubjectAccepted:'Kopo ea hau ea LJ Catering e amohetsoe!',mailSubjectDeclined:'Litaba ka kopo ea hau ea LJ Catering',mailSubjectCompleted:'Rea leboha ka ho keteka le LJ Catering',emailGreeting:'Lumela',emailAccepted:'Re thabela ho sebetsa le uena! Kopo ea hau e amohetsoe. Re labalabela ho pheha, ho khabisa le ho thusa ho rala mokete oa hau. Re tla ikopanya le uena haufinyane ho netefatsa lintlha.',emailDeclined:'Rea leboha ka ho nahana ka LJ Catering. Ka masoabi ha re khone ho amohela kopo ena. Ka kopo araba ho buisana ka letsatsi le leng.',emailCompleted:'Rea leboha ka ho khetha LJ Catering. E bile thabo ho ba karolo ea mokete oa hau. Re tšepa hore u bile le nako e monate. Re ka thabela ho utloa maikutlo a hau webosaeteng.',emailSignoff:'Ka litumeliso, LJ Catering',sampleNote:'Lintlha tsa mohlala',clearDemo:'Hlakola likopo tsa mohlala',exportCsv:'Khoasolla CSV',csvDownloaded:'CSV e khoasollotsoe.' }
+  };
+  const DEMO_BOOKINGS = [
+    { id:'lj-demo-1', demo:true, name:'Jamie Rivera', email:'jamie@example.com', service:'Catering + decor', date:offsetDate(18), guests:'80', location:'Maseru', notes:'Vegetarian menu, sage green and cream decorations.', status:'pending', plan:{ food:'Vegetarian menu', decor:'Sage green & cream', planning:'Confirm table layout', estimate:'' }, rating:null },
+    { id:'lj-demo-2', demo:true, name:'Taylor Chen', email:'taylor@example.com', service:'Catering', date:offsetDate(7), guests:'24', location:'Maseru', notes:'Team lunch.', status:'accepted', plan:{food:'Seasonal lunch',decor:'Simple table styling',planning:'Delivery at noon',estimate:'1500'}, rating:null },
+    { id:'lj-demo-3', demo:true, name:'Morgan Lee', email:'morgan@example.com', service:'Full event package', date:offsetDate(-12), guests:'8', location:'Roma', notes:'Anniversary dinner.', status:'completed', plan:{food:'Private dinner',decor:'Flowers and candles',planning:'Setup at 17:00',estimate:'2400'}, rating:{stars:5,comment:'Wonderful food and kind service!'} }
   ];
-  function dateOffset(days) { const date = new Date(); date.setDate(date.getDate() + days); return date.toISOString().slice(0, 10); }
-
-  let state = loadState();
-  let selectedRating = 0;
-  let toastTimer;
-  const roleDialog = document.getElementById('role-dialog');
-  const workspace = document.getElementById('workspace');
-  const workspaceContent = document.getElementById('workspace-content');
-  const bookingForm = document.getElementById('booking-form');
-  const dateInput = bookingForm.elements.date;
-  dateInput.min = dateOffset(0);
-
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && Array.isArray(saved.bookings) && ROLES[saved.role]) return saved;
-    } catch (error) { console.warn('Could not read the saved demo data.', error); }
-    return { role: 'customer', bookings: demoBookings };
+  function offsetDate(days){const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+  let state=loadState(), selectedRating=0, toastTimer;
+  const form=document.getElementById('booking-form'), workspace=document.getElementById('workspace'), content=document.getElementById('workspace-content'), dialog=document.getElementById('role-dialog');
+  function loadState(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY));if(value&&Array.isArray(value.bookings)&&ROLES[value.role])return value}catch(e){console.warn('Could not read sample data',e)}return{role:'customer',language:'en',bookings:DEMO_BOOKINGS}}
+  function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){console.warn('Could not save this browser demo',e);toast('Could not save in this browser.')}}
+  function tr(key){return (MESSAGES[state.language]||MESSAGES.en)[key]||MESSAGES.en[key]||key}
+  function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function formatDate(value){if(!value)return '—';return new Intl.DateTimeFormat(state.language==='st'?'st-LS':'en-GB',{year:'numeric',month:'short',day:'numeric'}).format(new Date(`${value}T12:00:00`))}
+  function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+  function applyLanguage(){document.documentElement.lang=state.language==='st'?'st':'en';document.getElementById('language-select').value=state.language;document.querySelectorAll('[data-i18n]').forEach(el=>{const value=tr(el.dataset.i18n);el.innerHTML=value});document.getElementById('role-label').textContent=`${tr(state.role)} view`;renderWorkspace()}
+  function setRole(role){if(!ROLES[role])return;state.role=role;saveState();document.getElementById('role-label').textContent=`${tr(role)} view`;dialog.close();renderWorkspace();toast(`${tr(role)} view`);if(role!=='customer')workspace.scrollIntoView({behavior:'smooth',block:'start'})}
+  function updateStatus(item,status){item.status=status;item.updatedAt=new Date().toISOString();saveState();renderWorkspace();toast(status==='accepted'?tr('acceptedToast'):status==='declined'?tr('declinedToast'):tr('completedToast'))}
+  function renderWorkspace(){const role=state.role;const title=document.getElementById('workspace-title'),eyebrow=document.getElementById('workspace-eyebrow'),description=document.getElementById('workspace-description');workspace.hidden=role==='customer'&&state.bookings.length===0;content.innerHTML='';if(workspace.hidden)return;
+    if(role==='customer'){eyebrow.textContent='LJ CATERING';title.textContent=tr('yourBookings');description.textContent=tr('updates');const rows=state.bookings.filter(b=>!b.demo);content.innerHTML=rows.length?`<div class="booking-list">${rows.map(b=>bookingCard(b,role)).join('')}</div>`:emptyState(tr('emptyTitle'),tr('emptyMessage'));return}
+    if(role==='manager'){eyebrow.textContent='TEAM WORKSPACE';title.textContent=tr('managerBookings');description.textContent=tr('managerDescription');const rows=[...state.bookings].sort((a,b)=>(a.status==='pending'?-1:0)-(b.status==='pending'?-1:0)||(a.date||'').localeCompare(b.date||''));content.innerHTML=rows.length?`<div class="booking-list">${rows.map(b=>bookingCard(b,role)).join('')}</div>`:emptyState(tr('emptyTitle'),tr('emptyMessage'));return}
+    eyebrow.textContent='ADMIN WORKSPACE';title.textContent=tr('adminOverview');description.textContent=tr('adminDescription');const pending=state.bookings.filter(b=>b.status==='pending').length,accepted=state.bookings.filter(b=>b.status==='accepted').length,completed=state.bookings.filter(b=>b.status==='completed').length,ratings=state.bookings.filter(b=>b.rating),avg=ratings.length?(ratings.reduce((sum,b)=>sum+Number(b.rating.stars),0)/ratings.length).toFixed(1):'—';content.innerHTML=`<div class="admin-toolbar"><button class="small-button" data-action="csv">${tr('exportCsv')}</button><button class="small-button" data-action="clear-demo">${tr('clearDemo')}</button><span class="sample-note">${tr('sampleNote')} · ${state.bookings.filter(b=>b.demo).length}</span></div><div class="admin-stats"><div class="stat-card"><span>${tr('totalBookings')}</span><strong>${state.bookings.length}</strong></div><div class="stat-card"><span>${tr('pendingCount')}</span><strong>${pending}</strong></div><div class="stat-card"><span>${tr('acceptedCount')}</span><strong>${accepted}</strong></div><div class="stat-card"><span>${tr('averageRating')}</span><strong>${avg}${avg==='—'?'':' / 5'}</strong></div></div><div class="booking-list">${state.bookings.map(b=>bookingCard(b,'admin')).join('')}</div><div class="rating-panel"><h3>${tr('feedbackTitle')}</h3>${ratings.length?ratings.map(b=>`<div class="rating-row"><span><strong>${escapeHtml(b.name)}</strong> · ${escapeHtml(b.service)}<br><span class="stars">${'★'.repeat(b.rating.stars)}${'☆'.repeat(5-b.rating.stars)}</span> ${escapeHtml(b.rating.comment||'')}</span><span>${formatDate(b.date)}</span></div>`).join(''):`<p class="empty-state">${tr('noFeedback')}</p>`}</div>`;
   }
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-    catch (error) { console.warn('Could not save demo data in this browser.', error); toast('Your browser could not save this change.'); }
-  }
-  function escapeHtml(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  }
-  function formatDate(value) {
-    if (!value) return 'Date to be arranged';
-    const date = new Date(`${value}T12:00:00`);
-    return new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' }).format(date);
-  }
-  function toast(message) {
-    const el = document.getElementById('toast');
-    el.textContent = message;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-  }
-  function setRole(role) {
-    if (!ROLES[role]) return;
-    state.role = role;
-    saveState();
-    document.getElementById('role-label').textContent = `${ROLES[role]} view`;
-    roleDialog.close();
-    renderWorkspace();
-    toast(`${ROLES[role]} view selected`);
-    if (role !== 'customer') workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function renderWorkspace() {
-    const role = state.role;
-    workspace.hidden = role === 'customer' && state.bookings.length === 0;
-    if (role === 'customer' && state.bookings.length === 0) return;
-    workspaceContent.innerHTML = '';
-    const title = document.getElementById('workspace-title');
-    const eyebrow = document.getElementById('workspace-eyebrow');
-    const description = document.getElementById('workspace-description');
-    if (role === 'customer') {
-      eyebrow.textContent = 'YOUR GATHER & GRAIN'; title.textContent = 'Your bookings'; description.textContent = 'See the latest updates from our team.';
-      const bookings = state.bookings.filter(item => !item.demo || item.name === 'Morgan Lee');
-      workspaceContent.innerHTML = bookings.length ? `<div class="booking-list">${bookings.map(item => bookingCard(item, role)).join('')}</div>` : emptyState('No bookings just yet', 'Send us a booking request above and it will appear here.');
-    } else if (role === 'manager') {
-      eyebrow.textContent = 'TEAM WORKSPACE'; title.textContent = 'Booking requests'; description.textContent = 'Confirm a request or mark a finished event as complete.';
-      const bookings = [...state.bookings].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      workspaceContent.innerHTML = bookings.length ? `<div class="booking-list">${bookings.map(item => bookingCard(item, role)).join('')}</div>` : emptyState('Nothing on the schedule', 'Customer booking requests will appear here.');
-    } else {
-      eyebrow.textContent = 'ADMIN WORKSPACE'; title.textContent = 'Business overview'; description.textContent = 'A sample snapshot of bookings and customer feedback.';
-      const pending = state.bookings.filter(item => item.status === 'pending').length;
-      const confirmed = state.bookings.filter(item => item.status === 'confirmed').length;
-      const completed = state.bookings.filter(item => item.status === 'completed').length;
-      const ratings = state.bookings.filter(item => item.rating);
-      const average = ratings.length ? (ratings.reduce((sum, item) => sum + Number(item.rating.stars), 0) / ratings.length).toFixed(1) : '—';
-      workspaceContent.innerHTML = `<div class="admin-stats"><div class="stat-card"><span>Total bookings</span><strong>${state.bookings.length}</strong></div><div class="stat-card"><span>Awaiting review</span><strong>${pending}</strong></div><div class="stat-card"><span>Confirmed</span><strong>${confirmed}</strong></div><div class="stat-card"><span>Average rating</span><strong>${average}${average === '—' ? '' : ' / 5'}</strong></div></div><div class="booking-list">${state.bookings.map(item => bookingCard(item, role)).join('')}</div><div class="rating-panel"><h3>Customer feedback</h3>${ratings.length ? ratings.map(item => `<div class="rating-row"><span><strong>${escapeHtml(item.name)}</strong> · ${escapeHtml(item.service)}<br><span class="stars" aria-label="${item.rating.stars} out of 5 stars">${'★'.repeat(item.rating.stars)}${'☆'.repeat(5 - item.rating.stars)}</span> ${escapeHtml(item.rating.comment || 'No written comment.')}</span><span>${formatDate(item.date)}</span></div>`).join('') : '<p class="empty-state">No customer ratings yet. Ratings appear after a service is completed.</p>'}</div>`;
-    }
-  }
-  function emptyState(title, message) { return `<div class="empty-state"><strong>${escapeHtml(title)}</strong>${escapeHtml(message)}</div>`; }
-  function bookingCard(item, role) {
-    const status = statusLabels[item.status] || statusLabels.pending;
-    const isCustomer = role === 'customer';
-    let action = '';
-    if (role === 'manager') {
-      if (item.status === 'pending') action = `<button class="small-button primary" data-action="confirm" data-id="${escapeHtml(item.id)}">Confirm booking</button><button class="small-button" data-action="decline" data-id="${escapeHtml(item.id)}">Decline</button>`;
-      else if (item.status === 'confirmed') action = `<button class="small-button primary" data-action="complete" data-id="${escapeHtml(item.id)}">Mark completed</button>`;
-      else if (item.status === 'completed') action = '<span class="status status-completed">Service complete</span>';
-    }
-    let rating = '';
-    if (isCustomer && item.status === 'completed') {
-      rating = item.rating ? `<div class="customer-rating"><strong class="stars">${'★'.repeat(item.rating.stars)}${'☆'.repeat(5 - item.rating.stars)}</strong><span> Your rating</span>${item.rating.comment ? `<p>${escapeHtml(item.rating.comment)}</p>` : ''}</div>` : `<div class="customer-rating"><label>How was your service?</label><div class="rating-input" role="group" aria-label="Choose a rating from 1 to 5">${[1,2,3,4,5].map(star => `<button type="button" data-action="star" data-id="${escapeHtml(item.id)}" data-stars="${star}" aria-label="${star} star${star > 1 ? 's' : ''}" aria-pressed="${selectedRating === star}">★</button>`).join('')}</div><form class="rating-form" data-rating-form="${escapeHtml(item.id)}"><input name="comment" maxlength="200" placeholder="Leave a short comment (optional)"><button class="small-button primary" type="submit">Send rating</button></form></div>`;
-    }
-    return `<article class="booking-card"><div><h3>${escapeHtml(item.service)}</h3><p>${escapeHtml(item.name)}${item.guests ? ` · ${escapeHtml(item.guests)} guests` : ''}</p><p>${formatDate(item.date)}</p></div><div class="booking-meta"><span class="status status-${escapeHtml(item.status)}">${escapeHtml(status)}</span><p>${isCustomer ? (item.status === 'confirmed' ? 'Our team has confirmed your booking.' : item.status === 'pending' ? 'Our manager is reviewing your request.' : item.status === 'completed' ? 'Thank you for choosing us!' : 'This request was declined.') : `Contact: ${escapeHtml(item.email)}`}</p>${!isCustomer && item.notes ? `<p>Note: ${escapeHtml(item.notes)}</p>` : ''}</div><div class="card-actions">${action}</div>${rating ? `<div style="grid-column:1/-1">${rating}</div>` : ''}</article>`;
-  }
-
-  document.getElementById('role-button').addEventListener('click', () => roleDialog.showModal());
-  document.querySelectorAll('[data-role]').forEach(button => button.addEventListener('click', () => setRole(button.dataset.role)));
-  document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => {
-    document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
-    link.classList.add('active');
-  }));
-  document.querySelectorAll('.service-book').forEach(link => link.addEventListener('click', () => {
-    const select = bookingForm.elements.service;
-    const match = [...select.options].find(option => option.textContent.trim().startsWith(link.dataset.service.split(' ')[0]));
-    if (match) select.value = match.value;
-  }));
-  bookingForm.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!bookingForm.reportValidity()) return;
-    const form = new FormData(bookingForm);
-    const booking = { id: `booking-${Date.now()}`, name: form.get('name').trim(), email: form.get('email').trim(), service: form.get('service'), date: form.get('date'), guests: form.get('guests'), notes: form.get('notes').trim(), status: 'pending', rating: null };
-    state.bookings.unshift(booking);
-    saveState();
-    bookingForm.reset();
-    document.getElementById('form-message').textContent = 'Thanks! Your request is in. You can follow its status in your bookings below.';
-    renderWorkspace();
-    workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast('Booking request sent');
-  });
-  workspaceContent.addEventListener('click', event => {
-    const button = event.target.closest('[data-action]');
-    if (!button) return;
-    const item = state.bookings.find(booking => booking.id === button.dataset.id);
-    if (!item) return;
-    if (button.dataset.action === 'star') {
-      selectedRating = Number(button.dataset.stars);
-      workspaceContent.querySelectorAll(`[data-id="${CSS.escape(item.id)}"][data-action="star"]`).forEach(star => {
-        const active = Number(star.dataset.stars) <= selectedRating;
-        star.classList.toggle('selected', active);
-        star.setAttribute('aria-pressed', String(Number(star.dataset.stars) === selectedRating));
-      });
-      return;
-    }
-    if (button.dataset.action === 'confirm') item.status = 'confirmed';
-    if (button.dataset.action === 'decline') item.status = 'cancelled';
-    if (button.dataset.action === 'complete') item.status = 'completed';
-    saveState(); renderWorkspace();
-    toast(`Booking ${statusLabels[item.status].toLowerCase()}`);
-  });
-  workspaceContent.addEventListener('submit', event => {
-    const form = event.target.closest('[data-rating-form]');
-    if (!form) return;
-    event.preventDefault();
-    if (!selectedRating) { toast('Choose a star rating first'); return; }
-    const item = state.bookings.find(booking => booking.id === form.dataset.ratingForm);
-    if (!item || item.status !== 'completed') return;
-    item.rating = { stars: selectedRating, comment: new FormData(form).get('comment').trim() };
-    selectedRating = 0;
-    saveState(); renderWorkspace(); toast('Thank you for your feedback!');
-  });
-
-  document.getElementById('role-label').textContent = `${ROLES[state.role]} view`;
-  renderWorkspace();
+  function emptyState(title,message){return `<div class="empty-state"><strong>${escapeHtml(title)}</strong>${escapeHtml(message)}</div>`}
+  function bookingCard(b,role){const customer=role==='customer',status=b.status||'pending',statusClass=status==='accepted'?'confirmed':status==='declined'?'cancelled':status;let buttons='';if(role==='manager'){if(status==='pending')buttons=`<button class="small-button primary" data-action="accept" data-id="${escapeHtml(b.id)}">${tr('accept')}</button><button class="small-button" data-action="decline" data-id="${escapeHtml(b.id)}">${tr('decline')}</button>`;else if(status==='accepted')buttons=`<button class="small-button primary" data-action="complete" data-id="${escapeHtml(b.id)}">${tr('markComplete')}</button>`;if(['accepted','declined','completed'].includes(status))buttons+=`<button class="small-button" data-action="email" data-id="${escapeHtml(b.id)}">${tr('openEmail')}</button>`}
+    let customerNotice=customer?`<p class="customer-status-message">${tr(status==='pending'?'customerPending':status==='accepted'?'customerAccepted':status==='declined'?'customerDeclined':'customerCompleted')}</p>`:'';let feedback='';if(customer&&status==='completed'){feedback=b.rating?`<div class="customer-rating"><strong class="stars">${'★'.repeat(b.rating.stars)}${'☆'.repeat(5-b.rating.stars)}</strong><span> ${tr('yourRating')}</span>${b.rating.comment?`<p>${escapeHtml(b.rating.comment)}</p>`:''}</div>`:`<div class="customer-rating"><label>${tr('rateService')}</label><div class="rating-input">${[1,2,3,4,5].map(n=>`<button type="button" data-action="star" data-id="${escapeHtml(b.id)}" data-stars="${n}" aria-label="${n} stars" aria-pressed="${selectedRating===n}">★</button>`).join('')}</div><form class="rating-form" data-rating-form="${escapeHtml(b.id)}"><input name="comment" maxlength="200" placeholder="${tr('commentPlaceholder')}"><button class="small-button primary">${tr('sendRating')}</button></form></div>`}
+    let plan='';if(role==='manager')plan=`<form class="plan-form" data-plan-form="${escapeHtml(b.id)}"><h4>${tr('eventPlan')}</h4><div class="plan-grid"><label>${tr('foodPlan')}<input name="food" maxlength="180" value="${escapeHtml(b.plan?.food||'')}" placeholder="Menu, dietary needs"></label><label>${tr('decorPlan')}<input name="decor" maxlength="180" value="${escapeHtml(b.plan?.decor||'')}" placeholder="Colours, flowers, table setup"></label><label>${tr('planningPlan')}<input name="planning" maxlength="180" value="${escapeHtml(b.plan?.planning||'')}" placeholder="Schedule, delivery, setup"></label><label>${tr('estimate')}<input name="estimate" maxlength="40" value="${escapeHtml(b.plan?.estimate||'')}" placeholder="e.g. 2500"></label></div><button class="small-button" type="submit">${tr('savePlan')}</button></form>`;
+    return `<article class="booking-card"><div><h3>${escapeHtml(b.service)}</h3><p>${escapeHtml(b.name)}${b.guests?` · ${escapeHtml(b.guests)} ${tr('guest')}`:''}</p><p>${formatDate(b.date)}${b.location?` · ${tr('location')}: ${escapeHtml(b.location)}`:''}</p></div><div class="booking-meta"><span class="status status-${statusClass}">${LABELS[status]||LABELS.pending}</span>${customerNotice}<p>${customer?escapeHtml(status==='accepted'?'✓ LJ Catering has accepted your booking.':status==='pending'?'We are reviewing your request.':status==='declined'?'Please contact LJ Catering to discuss other options.':'Thank you for choosing LJ Catering!'): `${tr('managerContact')}: <a href="mailto:${encodeURIComponent(b.email)}">${escapeHtml(b.email)}</a>`}</p>${!customer&&b.notes?`<p><strong>${tr('needs')}:</strong> ${escapeHtml(b.notes)}</p>`:''}${!customer&&b.plan?.estimate?`<p><strong>${tr('estimate')}:</strong> ${escapeHtml(b.plan.estimate)}</p>`:''}</div><div class="card-actions">${buttons}</div>${plan?`<div class="wide-card">${plan}</div>`:''}${feedback?`<div class="wide-card">${feedback}</div>`:''}</article>`}
+  function emailCustomer(b){const lang=state.language,subjectKey=b.status==='accepted'?'mailSubjectAccepted':b.status==='declined'?'mailSubjectDeclined':'mailSubjectCompleted',bodyKey=b.status==='accepted'?'emailAccepted':b.status==='declined'?'emailDeclined':'emailCompleted';const body=`${tr('emailGreeting')} ${b.name},\n\n${tr(bodyKey)}\n\n${tr('emailSignoff')}`;window.location.href=`mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(tr(subjectKey))}&body=${encodeURIComponent(body)}`;toast(tr('emailToast'))}
+  function downloadCsv(){const columns=['Name','Email','Service','Date','Guests','Location','Status','Food plan','Decor plan','Planning notes','Estimate','Rating','Feedback'];const rows=state.bookings.map(b=>[b.name,b.email,b.service,b.date,b.guests,b.location,LABELS[b.status]||b.status,b.plan?.food,b.plan?.decor,b.plan?.planning,b.plan?.estimate,b.rating?.stars,b.rating?.comment]);const csv=[columns,...rows].map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.download='lj-catering-bookings.csv';link.click();URL.revokeObjectURL(link.href);toast(tr('csvDownloaded'))}
+  document.getElementById('role-button').addEventListener('click',()=>dialog.showModal());document.querySelectorAll('[data-role]').forEach(btn=>btn.addEventListener('click',()=>setRole(btn.dataset.role)));
+  document.getElementById('language-select').addEventListener('change',event=>{state.language=event.target.value==='st'?'st':'en';saveState();applyLanguage()});
+  document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(el=>el.classList.remove('active'));link.classList.add('active')}));
+  document.querySelectorAll('.service-book').forEach(link=>link.addEventListener('click',()=>{const select=form.elements.service;const option=[...select.options].find(item=>item.textContent.trim().startsWith(link.dataset.service));if(option)select.value=option.value}));
+  form.elements.date.min=offsetDate(0);
+  form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const booking={id:`lj-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name:data.get('name').trim(),email:data.get('email').trim(),service:data.get('service'),date:data.get('date'),guests:data.get('guests'),location:data.get('location').trim(),notes:data.get('notes').trim(),status:'pending',plan:{food:'',decor:'',planning:'',estimate:''},rating:null,createdAt:new Date().toISOString()};state.bookings.unshift(booking);saveState();form.reset();document.getElementById('form-message').textContent=tr('sentNotice');renderWorkspace();workspace.scrollIntoView({behavior:'smooth',block:'start'});toast(tr('requestSent'))});
+  content.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;const b=state.bookings.find(item=>item.id===button.dataset.id);if(button.dataset.action==='csv'){downloadCsv();return}if(button.dataset.action==='clear-demo'){state.bookings=state.bookings.filter(item=>!item.demo);saveState();renderWorkspace();toast('Sample bookings cleared');return}if(!b)return;if(button.dataset.action==='star'){selectedRating=Number(button.dataset.stars);content.querySelectorAll(`[data-id="${CSS.escape(b.id)}"][data-action="star"]`).forEach(star=>{const active=Number(star.dataset.stars)<=selectedRating;star.classList.toggle('selected',active);star.setAttribute('aria-pressed',String(Number(star.dataset.stars)===selectedRating))});return}if(button.dataset.action==='accept'){updateStatus(b,'accepted');emailCustomer(b)}if(button.dataset.action==='decline'){updateStatus(b,'declined');emailCustomer(b)}if(button.dataset.action==='complete'){updateStatus(b,'completed');emailCustomer(b)}if(button.dataset.action==='email')emailCustomer(b)});
+  content.addEventListener('submit',event=>{const planForm=event.target.closest('[data-plan-form]');if(planForm){event.preventDefault();const b=state.bookings.find(item=>item.id===planForm.dataset.planForm);if(!b)return;const data=new FormData(planForm);b.plan={food:data.get('food').trim(),decor:data.get('decor').trim(),planning:data.get('planning').trim(),estimate:data.get('estimate').trim()};saveState();renderWorkspace();toast(tr('planSaved'));return}const ratingForm=event.target.closest('[data-rating-form]');if(ratingForm){event.preventDefault();if(!selectedRating){toast(tr('pickStars'));return}const b=state.bookings.find(item=>item.id===ratingForm.dataset.ratingForm);if(!b||b.status!=='completed')return;b.rating={stars:selectedRating,comment:new FormData(ratingForm).get('comment').trim()};selectedRating=0;saveState();renderWorkspace();toast(tr('ratingToast'))}});
+  applyLanguage();
 })();
