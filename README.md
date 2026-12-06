@@ -1,18 +1,14 @@
 # LJ Catering demo
 
-A responsive, browser-only catering website sample featuring English and Sesotho, booking requests, a customer view, a manager workspace, and an admin overview.
+Responsive English/Sesotho catering website demo with Home, About, Services, Booking, Contact, and customer feedback pages/sections. No build step or login is required.
 
-## Run it
+## Roles and flow
 
-Open `index.html` in a browser, or publish the repository with GitHub Pages. No build step, framework, account, or password is required. The role switcher is a demonstration only, not a security boundary.
+- Use the visible role selector in the header to switch between Customer, Manager, and Admin. The manager and admin both see each application, customer contact email, requested service, date, guests, location, and notes.
+- A submitted booking appears with **Pending** status. Manager can accept/decline it, edit food/decor/planning notes and an estimate, or mark accepted work complete. Customer status changes are visible in Customer view.
+- After completion, customers can rate food quality, decoration, and employee service separately, and leave suggestions. Admin sees these ratings and can download a bookings CSV.
+- Choose English or Sesotho in the header. Page copy, forms, navigation, status workspaces, and feedback labels switch language.
 
-## Demo flow
+## Email and demo limits
 
-1. In Customer view, submit a booking with a valid email address. New requests are saved locally with **Pending** status.
-2. Switch to Manager view in the same browser. The new booking appears in the manager list. The manager can accept or decline it, record food/decor/planning details and an optional estimate, and mark an accepted event complete.
-3. The customer's booking status is shown in Customer view. After an event is completed, the customer can rate the service; Admin view includes booking totals, ratings, CSV export, and a sample-data reset.
-4. Manager status actions open a pre-filled `mailto:` message addressed to the customer's submitted email. The manager must press Send in their configured email application.
-
-## Email and data limitations
-
-This static sample does not have a server, shared database, or email-sending service. Browser JavaScript cannot reliably send email in the background. `mailto:` opens the visitor's email application with the recipient, subject, and friendly update filled in; it does not send automatically. Bookings are stored in that browser's local storage and do not sync between different devices or browsers. A production deployment needs a backend/database and an email provider (with credentials kept server-side) for real shared bookings and automatic delivery. Do not put email-service secrets in this public repository.
+Manager actions prepare a friendly `mailto:` message to the supplied customer email; the email application still requires the sender to press Send. This static front-end uses browser local storage, so bookings are only shared between roles in the same browser and device. For real shared data and automatic emails, connect a secure backend/database and email provider. The email link shown in Contact is a demo placeholder and must be replaced with a real business address before launch.
