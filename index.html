@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372f">
+  <meta name="description" content="A simple catering booking and service-rating demo for customers, managers, and admins.">
+  <title>Gather &amp; Grain | Catering, made personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Gather and Grain home"><span class="brand-mark">G<span>&amp;</span>G</span><span class="brand-name">gather <i>&amp;</i> grain<small>GOOD FOOD. GOOD COMPANY.</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active" data-view="home">Home</a>
+      <a href="#services" class="nav-link" data-view="services">Our services</a>
+      <a href="#book" class="nav-link" data-view="book">Book an event</a>
+    </nav>
+    <button class="role-button" id="role-button" type="button"><span class="role-dot"></span><span id="role-label">Customer view</span><span aria-hidden="true">⌄</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> YOUR MOMENT, BEAUTIFULLY SERVED</p>
+        <h1>Gather around<br>something <em>good.</em></h1>
+        <p class="hero-text">Thoughtful catering for the moments that bring us together. Tell us what you're celebrating—we'll take care of the rest.</p>
+        <div class="hero-actions"><a class="button button-light" href="#book">Plan your event <span>↗</span></a><a class="text-link" href="#services">Explore our services <span>→</span></a></div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Made fresh, served with care<br><strong>Every gathering deserves a little extra.</strong></span></div>
+      </div>
+      <div class="hero-image" role="img" aria-label="A beautifully set table ready for a celebration"><div class="image-caption"><span>GOOD FOOD, SHARED</span><span>01 — 03</span></div></div>
+      <div class="hero-stamp" aria-hidden="true"><span>MADE FOR</span><strong>your<br>people</strong><span>EST. WITH LOVE</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="services">
+      <div><p class="eyebrow eyebrow-dark">A TABLE FOR EVERY OCCASION</p><h2>Big days. Little moments.<br><em>We cater them all.</em></h2></div>
+      <p class="intro-copy">From the first hello to the last bite, we make hosting feel easy. Choose a service that suits your day, then tell us a little about your plans.</p>
+    </section>
+
+    <section class="services section-wrap" aria-label="Catering services">
+      <article class="service-card service-wedding"><div class="service-number">01 / CELEBRATE</div><div class="service-bottom"><h3>Weddings<br>&amp; celebrations</h3><p>A beautiful spread for your once-in-a-lifetime (or just-because) day.</p><a href="#book" class="service-book" data-service="Wedding & celebration">Plan your day <span>↗</span></a></div></article>
+      <article class="service-card service-gathering"><div class="service-number">02 / CONNECT</div><div class="service-bottom"><h3>Work &amp;<br>gatherings</h3><p>Fresh, satisfying food that brings your team and guests together.</p><a href="#book" class="service-book" data-service="Work & gathering">Plan a gathering <span>↗</span></a></div></article>
+      <article class="service-card service-private"><div class="service-number">03 / ENJOY</div><div class="service-bottom"><h3>Private<br>dining</h3><p>Restaurant-worthy flavour, in the comfort of your own space.</p><a href="#book" class="service-book" data-service="Private dining">Plan a dinner <span>↗</span></a></div></article>
+    </section>
+
+    <section class="booking-section" id="book">
+      <div class="booking-inner">
+        <div class="booking-copy"><p class="eyebrow">LET'S MAKE A PLAN</p><h2>Your event<br>starts <em>here.</em></h2><p>Share a few details and our team will be in touch. You can check the progress of your booking right here.</p><div class="booking-aside"><span>✳</span><p><strong>A note from our kitchen</strong><br>Every menu is made with care and tailored to your gathering.</p></div></div>
+        <form class="booking-form" id="booking-form">
+          <div class="form-heading"><span>01 — YOUR DETAILS</span><span class="required-note">* Required</span></div>
+          <div class="form-grid">
+            <label>Your name *<input name="name" required maxlength="70" placeholder="e.g. Alex Morgan" autocomplete="name"></label>
+            <label>Email address *<input name="email" required type="email" maxlength="120" placeholder="you@example.com" autocomplete="email"></label>
+            <label>What are you planning? *<select name="service" required><option value="">Choose a service</option><option>Wedding &amp; celebration</option><option>Work &amp; gathering</option><option>Private dining</option><option>Other special occasion</option></select></label>
+            <label>Event date *<input name="date" type="date" required></label>
+            <label>Number of guests<input name="guests" type="number" min="1" max="10000" placeholder="e.g. 40"></label>
+            <label>Anything else?<input name="notes" maxlength="240" placeholder="Dietary needs, location, ideas…"></label>
+          </div>
+          <div class="form-footer"><p>Your booking will show as <strong>Awaiting review</strong> until our manager confirms it.</p><button class="button button-dark" type="submit">Send booking request <span>↗</span></button></div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="workspace-heading"><div><p class="eyebrow eyebrow-dark" id="workspace-eyebrow">YOUR GATHER &amp; GRAIN</p><h2 id="workspace-title">Your bookings</h2></div><p id="workspace-description">See the latest updates from our team.</p></div>
+      <div class="workspace-content" id="workspace-content"></div>
+    </section>
+
+    <section class="quote-strip"><span class="quote-mark">“</span><blockquote>Good food tastes even better<br>when it's shared.</blockquote><span class="quote-leaf">✳</span></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">G<span>&amp;</span>G</span><span class="brand-name">gather <i>&amp;</i> grain<small>GOOD FOOD. GOOD COMPANY.</small></span></a><span>Made with care, for the moments that matter.</span><span class="footer-year">GATHER &amp; GRAIN · 2025</span></footer>
+
+  <dialog class="role-dialog" id="role-dialog" aria-labelledby="role-dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Close role selector">×</button></form>
+    <p class="eyebrow eyebrow-dark">SAMPLE ROLE SWITCHER</p><h2 id="role-dialog-title">Choose a view</h2><p class="dialog-help">No accounts or passwords—switch roles to explore the demo.</p>
+    <div class="role-options"><button type="button" data-role="customer"><span class="role-option-icon">♧</span><span><strong>Customer</strong><small>Book an event and rate completed service.</small></span><span class="role-check">→</span></button><button type="button" data-role="manager"><span class="role-option-icon">◷</span><span><strong>Manager</strong><small>Review, confirm, and complete bookings.</small></span><span class="role-check">→</span></button><button type="button" data-role="admin"><span class="role-option-icon">✳</span><span><strong>Admin</strong><small>View bookings and service feedback.</small></span><span class="role-check">→</span></button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
