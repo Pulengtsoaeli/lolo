@@ -1,76 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18372f">
-  <meta name="description" content="LJ Catering event booking and operations dashboard">
-  <title>LJ Catering | Event Operations</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18372f">
+  <meta name="description" content="LJ Catering event booking and operations dashboard"><title>LJ Catering | Event Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=lj-v5">
-  <script src="app.js?v=lj-v5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=lj-v6"><script src="app.js?v=lj-v6" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="LJ Catering home"><span class="brand-mark">LJ</span><span class="brand-name">LJ <i>catering</i><small>FOOD · DECOR · EVENTS</small></span></a>
+  <header class="topbar"><a class="brand" href="#home" aria-label="LJ Catering home"><span class="brand-mark">LJ</span><span class="brand-name">LJ <i>catering</i><small>FOOD · DECOR · EVENTS</small></span></a>
     <nav class="main-nav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#services">Services</a><a href="#book">Request</a></nav>
-    <div class="header-actions">
-      <label><span class="sr-only">Language</span><select id="language-select"><option value="en">English</option><option value="st">Sesotho</option></select></label>
-      <label><span class="sr-only">View</span><select id="role-select"><option value="customer">Customer</option><option value="manager">Manager</option><option value="admin">Admin</option></select></label>
-    </div>
+    <div class="header-actions"><label><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en">English</option><option value="st">Sesotho</option></select></label><label><span class="sr-only">Dashboard view (demo)</span><select id="role-select"><option value="customer">Customer view</option><option value="manager">Manager view</option><option value="admin">Admin view</option></select></label></div>
   </header>
-
   <main>
-    <section class="hero" id="home">
-      <div class="hero-copy"><p class="eyebrow">YOUR MOMENT, BEAUTIFULLY SERVED</p><h1>Good food.<br><em>Beautiful occasions.</em></h1><p>Complete catering, décor and event support for gatherings of every size.</p><a class="button light" href="#book">Plan an event</a></div>
-      <div class="hero-art"><div class="plate">✳</div><p>Made for Lesotho</p></div>
-    </section>
-
-    <section class="services section-wrap" id="services">
-      <div class="section-heading"><p class="eyebrow">WHAT WE DO</p><h2>Everything for a seamless event</h2></div>
-      <div class="service-grid">
-        <article><span>01</span><h3>Catering</h3><p>Menus, dietary options, tastings, service staff and clean-up.</p></article>
-        <article><span>02</span><h3>Décor</h3><p>Venue styling, tables, florals, lighting and branded details.</p></article>
-        <article><span>03</span><h3>Event planning</h3><p>Timelines, suppliers, logistics, budgets and run sheets.</p></article>
-      </div>
-    </section>
-
-    <section class="booking-section" id="book">
-      <div class="booking-inner">
-        <aside class="booking-copy"><p class="eyebrow light-copy">YOUR EVENT DETAILS</p><h2>Tell us everything.<br><em>We’ll plan the rest.</em></h2><p>A complete request helps us quote accurately and avoid last-minute surprises.</p></aside>
-        <form id="booking-form" class="booking-form">
-          <div class="form-heading"><strong>Event request</strong><span>* Required</span></div>
-          <div class="form-grid">
-            <label>Full name *<input name="name" required autocomplete="name" placeholder="Customer name"></label>
-            <label>Email *<input name="email" type="email" required autocomplete="email" placeholder="customer@example.com"></label>
-            <label>Phone / WhatsApp *<input name="phone" required autocomplete="tel" placeholder="+266..."></label>
-            <label>Company / organisation<input name="company" autocomplete="organization" placeholder="Optional"></label>
-            <label>Event type *<select name="eventType" required><option value="">Choose</option><option>Wedding</option><option>Corporate function</option><option>Conference</option><option>Birthday</option><option>Funeral</option><option>Festival</option><option>Private dinner</option><option>Other</option></select></label>
-            <label>Service package *<select name="service" required><option value="">Choose</option><option>Catering only</option><option>Catering + décor</option><option>Catering + staff</option><option>Full event planning</option><option>Décor only</option></select></label>
-            <label>Event date *<input name="date" type="date" required></label>
-            <label>Start time *<input name="time" type="time" required></label>
-            <label>Expected guests *<input name="guests" type="number" min="1" required></label>
-            <label>Budget (LSL)<input name="budget" type="number" min="0" placeholder="Estimated budget"></label>
-            <label>Venue / location *<input name="location" required placeholder="Venue name and address"></label>
-            <label>Service style<select name="serviceStyle"><option>Buffet</option><option>Plated</option><option>Family style</option><option>Food stations</option><option>Cocktail</option></select></label>
-            <label>Menu preference<select name="menu"><option>Classic mixed menu</option><option>Lesotho traditional</option><option>Vegetarian</option><option>Halal</option><option>Kids menu</option><option>Custom menu</option></select></label>
-            <label>Décor style<input name="decorStyle" placeholder="Colours, theme or vision"></label>
-            <label>Dietary requirements<textarea name="dietary" rows="3" placeholder="Allergies, vegetarian, vegan or religious requirements"></textarea></label>
-            <label>Accessibility / special needs<textarea name="accessibility" rows="3" placeholder="Wheelchair access, seating or other needs"></textarea></label>
-            <label class="full">Additional instructions<textarea name="notes" rows="4" placeholder="Arrival details, programme, supplier information or anything else we should know"></textarea></label>
-          </div>
-          <button class="button dark" type="submit">Send request</button>
-        </form>
-      </div>
-    </section>
-
-    <section class="workspace" id="workspace" hidden>
-      <div class="workspace-heading"><div><p class="eyebrow">LJ CATERING</p><h2 id="workspace-title">Dashboard</h2><p id="workspace-description"></p></div><div id="workspace-actions"></div></div>
-      <div id="workspace-content"></div>
-    </section>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+    <section class="hero" id="home"><div class="hero-copy"><p class="eyebrow">YOUR MOMENT, BEAUTIFULLY SERVED</p><h1>Good food.<br><em>Beautiful occasions.</em></h1><p>Thoughtful catering, décor and event operations for gatherings of every size.</p><a class="button light" href="#book">Plan an event</a></div><div class="hero-art"><div class="plate">✳</div><p>Made for Lesotho</p></div></section>
+    <section class="services section-wrap" id="services"><div class="section-heading"><p class="eyebrow">WHAT WE DO</p><h2>Everything for a seamless event</h2></div><div class="service-grid"><article><span>01</span><h3>Catering</h3><p>Menus, dietary planning, tastings, service staff and clean-up.</p></article><article><span>02</span><h3>Décor</h3><p>Venue styling, tables, florals, lighting and branded details.</p></article><article><span>03</span><h3>Event planning</h3><p>Timelines, suppliers, logistics, budgets and run sheets.</p></article></div></section>
+    <section class="booking-section" id="book"><div class="booking-inner"><aside class="booking-copy"><p class="eyebrow light-copy">YOUR EVENT DETAILS</p><h2>Tell us everything.<br><em>We’ll plan the rest.</em></h2><p>A detailed brief lets the team coordinate the right menu, people, equipment and venue plan.</p></aside>
+      <form id="booking-form" class="booking-form"><div class="form-heading"><strong>Event request</strong><span>* Required</span></div><div class="form-grid">
+        <label>Full name *<input name="name" required autocomplete="name" placeholder="Customer name"></label><label>Email *<input name="email" type="email" required autocomplete="email" placeholder="customer@example.com"></label>
+        <label>Phone / WhatsApp *<input name="phone" required autocomplete="tel" placeholder="+266..."></label><label>Company / organisation<input name="company" autocomplete="organization" placeholder="Optional"></label>
+        <label>Event type *<select name="eventType" required><option value="">Choose</option><option>Wedding</option><option>Corporate function</option><option>Conference</option><option>Birthday</option><option>Funeral</option><option>Festival</option><option>Private dinner</option><option>Other</option></select></label>
+        <label>Service package *<select name="service" required><option value="">Choose</option><option>Catering only</option><option>Catering + décor</option><option>Catering + staff</option><option>Full event planning</option><option>Décor only</option></select></label>
+        <label>Event date *<input name="date" type="date" required></label><label>Guest arrival / start time *<input name="time" type="time" required></label>
+        <label>Expected guests *<input name="guests" type="number" min="1" required></label><label>Budget estimate (LSL)<input name="budget" type="number" min="0" placeholder="Optional estimate"></label>
+        <label>Venue / location *<input name="location" required placeholder="Venue name and address"></label><label>Venue contact<input name="venueContact" placeholder="Name and phone, if known"></label>
+        <label>Service style<select name="serviceStyle"><option>Buffet</option><option>Plated</option><option>Family style</option><option>Food stations</option><option>Cocktail</option></select></label>
+        <label>Menu preference<select name="menu"><option>Classic mixed menu</option><option>Lesotho traditional</option><option>Vegetarian</option><option>Halal</option><option>Kids menu</option><option>Custom menu</option></select></label>
+        <label>Beverage service<select name="beverages"><option>Not required</option><option>Non-alcoholic drinks</option><option>Tea and coffee</option><option>Full beverage service</option></select></label><label>Décor style<input name="decorStyle" placeholder="Colours, theme or vision"></label>
+        <label>Dietary needs & allergies<textarea name="dietary" rows="3" placeholder="Allergies, vegetarian, vegan or religious needs"></textarea></label><label>Accessibility / special needs<textarea name="accessibility" rows="3" placeholder="Access, seating or other requirements"></textarea></label>
+        <label>Kitchen / power access<textarea name="venueFacilities" rows="3" placeholder="Kitchen, water, power, loading access if known"></textarea></label><label>Event schedule / key moments<textarea name="schedule" rows="3" placeholder="Ceremony, speeches, meal and service times"></textarea></label>
+        <label class="full">Additional instructions<textarea name="notes" rows="4" placeholder="Anything else our planning team should know"></textarea></label>
+      </div><button class="button dark" type="submit">Send event request</button></form></div></section>
+    <section class="workspace" id="workspace" hidden><div class="workspace-heading"><div><p class="eyebrow">LJ CATERING</p><h2 id="workspace-title">Dashboard</h2><p id="workspace-description"></p></div><div id="workspace-actions"></div></div><div id="workspace-content"></div></section>
+  </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
