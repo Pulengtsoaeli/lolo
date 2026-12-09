@@ -1,14 +1,12 @@
-# LJ Catering demo
+# LJ Catering — Operations System
 
-Responsive English/Sesotho catering website demo with Home, About, Services, Booking, Contact, and customer feedback pages/sections. No build step or login is required.
+A responsive static catering website with:
 
-## Roles and flow
+- **Customer dashboard:** submit detailed event requests and view booking status.
+- **Manager dashboard:** pending/accepted/completed queues, accept or decline events, and maintain staff, menu, décor, equipment, budget, payment and run-sheet information.
+- **Admin dashboard:** business totals, estimated revenue, active events and private customer satisfaction averages.
+- **Private ratings:** customers rate food, décor, staff and overall experience after completion. Ratings and suggestions are visible only in the Admin dashboard and CSV export.
+- **CSV export:** Admin can download booking and feedback data.
+- **Browser storage:** This static demo stores data in localStorage, so records stay in the current browser. No server authentication or database is included.
 
-- Use the visible role selector in the header to switch between Customer, Manager, and Admin. The manager and admin both see each application, customer contact email, requested service, date, guests, location, and notes.
-- A submitted booking appears with **Pending** status. Manager can accept/decline it, edit food/decor/planning notes and an estimate, or mark accepted work complete. Customer status changes are visible in Customer view.
-- After completion, customers can rate food quality, decoration, and employee service separately, and leave suggestions. Admin sees these ratings and can download a bookings CSV.
-- Choose English or Sesotho in the header. Page copy, forms, navigation, status workspaces, and feedback labels switch language.
-
-## Email and demo limits
-
-Manager actions prepare a friendly `mailto:` message to the supplied customer email; the email application still requires the sender to press Send. This static front-end uses browser local storage, so bookings are only shared between roles in the same browser and device. For real shared data and automatic emails, connect a secure backend/database and email provider. The email link shown in Contact is a demo placeholder and must be replaced with a real business address before launch.
+Open `index.html` directly or publish this repository with GitHub Pages.
